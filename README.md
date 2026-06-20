@@ -33,3 +33,11 @@ AGBA Odessi Raoul
 ## 📌 Objectif
 
 Créer un lecteur audio simple, rapide et moderne.
+
+# ORA Play 🎵
+
+![Logo ORA Play](logo.png)
+
+## 🖼️ Aperçu de l'application
+
+![Capture ORA Play](capture_ora.png)
