@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORA Play - Lecteur Multimédia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="drop-zone" class="drop-zone">
+
+
+            <!-- Header avec logo -->
+            <header class="header">
+                <div class="logo-section">
+                    <img src="logo.png" alt="ORA Logo" class="logo">
+                    <h1>ORA Play</h1>
+                </div>
+            </header>
+
+            <!-- Onglets -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="music">🎵 Musique</button>
+                <button class="tab-btn" data-tab="video">🎬 Vidéo</button>
+            </div>
+
+
+            <!-- Contenu Musique -->
+            <div id="music" class="tab-content active">
+
+
+                <div class="player-section">
+                    <div class="player-display">
+
+                        <img id="album-cover" src="logo.png" alt="Pochette" class="album-cover">
+
+                        <div class="song-info">
+                            <h2 id="song-title">Aucune musique</h2>
+                            <p id="song-duration">00:00 / 00:00</p>
+                        </div>
+
+                    </div>
+
+                    <audio id="audio-player"></audio>
+
+                    <div class="progress-bar">
+                        <input type="range" id="music-progress" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="controls">
+                        <button id="music-prev" class="btn">⏮</button>
+                        <button id="music-play" class="btn btn-large">▶</button>
+                        <button id="music-next" class="btn">⏭</button>
+                        <button id="music-shuffle" class="btn">🔀</button>
+                        <button id="music-repeat" class="btn">🔁</button>
+                    </div>
+
+                    <div class="volume-control">
+                        <label></label>
+                        🔊 <input type="range" id="music-volume" min="0" max="100" value="100">
+                        <span id="volume-display">100%</span>
+                    </div>
+                </div>
+
+                <div class="playlist-section">
+                    <div class="playlist-header">
+                        <h3>Playlist</h3>
+                        <button id="add-music-btn" class="btn btn-add">+ Ajouter musiques</button>
+                        <button id="clear-music-btn" class="btn btn-clear">Effacer</button>
+                    </div>
+                    <input type="file" id="music-input" multiple accept="audio/*" style="display: none;">
+                    <ul id="music-playlist" class="playlist"></ul>
+                </div>
+            </div>
+
+            <!-- Contenu Vidéo -->
+            <div id="video" class="tab-content">
+                <div class="player-section">
+                    <video id="video-player" class="video-player"></video>
+
+                    <div class="progress-bar">
+                        <input type="range" id="video-progress" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="video-info">
+                        <span id="video-time">00:00 / 00:00</span>
+                    </div>
+
+                    <div class="controls">
+                        <button id="video-prev" class="btn">⏮</button>
+                        <button id="video-play" class="btn btn-large">▶</button>
+                        <button id="video-next" class="btn"> ⏭</button>
+                        <button id="video-fullscreen" class="btn">⛶</button>
+                        <button id="video-shuffle" class="btn">🔀</button>
+                        <button id="video-repeat" class="btn">🔁</button>
+                    </div>
+
+                    <div class="volume-control">
+                        <label></label>
+                        🔊 <input type="range" id="video-volume" min="0" max="100" value="100">
+                        <span id="video-volume-display">100%</span>
+                    </div>
+                </div>
+
+                <div class="playlist-section">
+                    <div class="playlist-header">
+                        <h3>Playlist Vidéos</h3>
+                        <button id="add-video-btn" class="btn btn-add">+ Ajouter vidéos</button>
+                        <input type="file" id="folder-input" webkitdirectory multiple hidden>
+
+                        <button id="clear-video-btn" class="btn btn-clear">Effacer</button>
+                    </div>
+                    <input type="file" id="video-input" multiple accept="video/*" style="display: none;">
+                    <ul id="video-playlist" class="playlist"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
